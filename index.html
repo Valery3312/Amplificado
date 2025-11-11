@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <!-- Meta viewport esencial para responsividad -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amplificado | Tienda de Instrumentos Musicales y Servicios</title>
+
+    <!-- Bootstrap CSS: grid, utilidades y componentes -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="estilos.css" rel="stylesheet">
+
+    
+  
+    <!-- Font Awesome: iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Google Font: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+
+    <!-- CSS personalizado (archivo separado) -->
+    <link rel="stylesheet" href="bootstrap.min.css">
+    <link rel="stylesheet" href="estilos.css">
+
+</head>
+
+<!--
+  Body usa ScrollSpy de Bootstrap:
+  - data-bs-spy="scroll" activa la observación de scroll
+  - data-bs-target indica el navbar a sincronizar (id="#mainNav")
+  - data-bs-offset ajusta el desplazamiento (ej. altura del navbar)
+-->
+<body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-offset="56">
+
+    <!-- NAVBAR (fijo y responsivo) -->
+    <nav id="mainNav" class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <!-- Marca / logo -->
+            <a class="navbar-brand d-flex align-items-center" href="#inicio">
+                <i class="fas fa-headphones me-2 text-info" aria-hidden="true"></i>
+                <span class="logo-text">Amplificado</span>
+            </a>
+
+            <!-- Botón colapsable para móviles -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive"
+                    aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Enlaces del menú (colapsables) -->
+            <div class="collapse navbar-collapse" id="navbarResponsive">
+                <ul class="navbar-nav ms-auto py-4 py-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#catalogo">Catálogo</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#servicios">Servicios</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#galeria">Galería</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MODAL PROMOCIONAL -->
+    <div class="modal fade" id="promoModal" tabindex="-1" aria-labelledby="promoModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content modal-dark border-info">
+                <div class="modal-header border-bottom-0">
+                    <h5 class="modal-title text-info" id="promoModalLabel">¡Tu Momento de Brillar!</h5>
+                    <!-- Botón de cierre (versión blanca) -->
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <i class="fas fa-compact-disc fa-3x text-info mb-3" aria-hidden="true"></i>
+                    <h4 class="text-white">PROMOCIÓN EXCLUSIVA:</h4>
+                    <!-- 'lead' marca texto destacado -->
+                    <p class="lead">Graba tu propio disco en nuestro <strong>Estudio de Grabación</strong> con un descuento especial del 30% en tu primera sesión.</p>
+                </div>
+                <div class="modal-footer justify-content-center border-top-0">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">¡Quiero Grabar!</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- HEADER con carrusel -->
+    <header class="masthead section-padding" id="inicio">
+        <div class="container pt-5">
+            <!-- Carrusel de promociones -->
+            <div id="promoCarousel" class="carousel slide carousel-fade mb-5 rounded-3 shadow-lg" data-bs-ride="carousel">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#promoCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                    <button type="button" data-bs-target="#promoCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                    <button type="button" data-bs-target="#promoCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                </div>
+
+                <div class="carousel-inner rounded-3">
+                    <!-- Cada .carousel-item usa una clase específica para aplicar color de fondo desde CSS -->
+                    <div class="carousel-item active slide-1">
+                        <div class="p-5 text-center text-white">
+                            <h2 class="display-5 text-warning">2x1 en Clases de Guitarra</h2>
+                            <p class="lead">Inicia tu viaje musical con nuestro instructor experto. ¡Paga una clase y recibe dos!</p>
+                            <a href="#servicios" class="btn btn-lg btn-outline-warning mt-3">Ver Clases</a>
+                        </div>
+                    </div>
+
+                    <div class="carousel-item slide-2">
+                        <div class="p-5 text-center text-white">
+                            <h2 class="display-5 text-light">15% OFF en Mantenimiento</h2>
+                            <p class="lead">Todos los jueves, 15% de descuento en reparaciones y mantenimiento de tus instrumentos.</p>
+                            <a href="#contacto" class="btn btn-lg btn-outline-light mt-3">Agenda tu Cita</a>
+                        </div>
+                    </div>
+
+                    <div class="carousel-item slide-3">
+                        <div class="p-5 text-center text-white">
+                            <h2 class="display-5 text-info">Masterización al 20%</h2>
+                            <p class="lead">Producción musical: Servicio de Masterización siempre con un 20% de descuento. ¡Sonido profesional garantizado!</p>
+                            <a href="#servicios" class="btn btn-lg btn-outline-info mt-3">Detalles de Estudio</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Controles -->
+                <button class="carousel-control-prev" type="button" data-bs-target="#promoCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Anterior</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#promoCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Siguiente</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- CATÁLOGO: grid de tarjetas -->
+    <section class="section-padding bg-dark text-center" id="catalogo">
+        <div class="container">
+            <h2 class="display-4 mb-5 text-white">Nuestro Catálogo Destacado</h2>
+
+            <!-- Grid responsivo: 1 columna móvil, 2 medium, 3 large -->
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                <!-- Repetir tarjeta por cada producto -->
+                <div class="col">
+                    <div class="card h-100 bg-dark text-white border-secondary rounded-4">
+                        <img src="https://www.malaga8.com/modules/dbblog/views/img/post/220.jpg" class="card-img-top rounded-top-4" alt="Guitarra Clásica">
+                        <div class="card-body">
+                            <h5 class="card-title text-info">Guitarra Acústica Premium</h5>
+                            <p class="card-text text-muted">Sonido cálido y resonante, ideal para músicos de todos los niveles.</p>
+                            <a href="#" class="btn btn-primary w-100 mt-2"><i class="fas fa-shopping-cart me-2"></i>Comprar</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjetas adicionales... (se mantienen iguales en estructura) -->
+                <div class="col">
+                    <div class="card h-100 bg-dark text-white border-secondary rounded-4">
+                        <img src="https://mx.yamaha.com/es/files/Image-index_LCHO_1080x1080_8ff3e90e0a622c52bbf5a78fc0b2604d.jpg?impolicy=resize&imwid=396&imhei=396" class="card-img-top rounded-top-4" alt="Batería Acústica">
+                        <div class="card-body">
+                            <h5 class="card-title text-info">Batería Acústica Profesional</h5>
+                            <p class="card-text text-muted">Set completo con platillos de aleación B20. Potencia y claridad.</p>
+                            <a href="#" class="btn btn-primary w-100 mt-2"><i class="fas fa-shopping-cart me-2"></i>Comprar</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card h-100 bg-dark text-white border-secondary rounded-4">
+                        <img src="https://m.media-amazon.com/images/I/71Uj3LQb2cL._AC_SL1500_.jpg" class="card-img-top rounded-top-4" alt="Sintetizador Analógico">
+                        <div class="card-body">
+                            <h5 class="card-title text-info">Sintetizador Analógico Vintage</h5>
+                            <p class="card-text text-muted">Crea sonidos únicos con osciladores puros. Perfecto para producción musical.</p>
+                            <a href="#" class="btn btn-primary w-100 mt-2"><i class="fas fa-shopping-cart me-2"></i>Comprar</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resto de tarjetas (Saxofón, Piano, Micrófono) -->
+                <div class="col">
+                    <div class="card h-100 bg-dark text-white border-secondary rounded-4">
+                        <img src="https://importmusic.ec/wp-content/uploads/2020/10/SAXO-TENOR-TS600L.jpg.webp" class="card-img-top rounded-top-4" alt="Saxofón Tenor">
+                        <div class="card-body">
+                            <h5 class="card-title text-info">Saxofón Tenor Estudiantil</h5>
+                            <p class="card-text text-muted">Instrumento de viento con gran proyección. Incluye estuche y boquilla.</p>
+                            <a href="#" class="btn btn-primary w-100 mt-2"><i class="fas fa-shopping-cart me-2"></i>Comprar</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card h-100 bg-dark text-white border-secondary rounded-4">
+                        <img src="https://audiomusicacl.vtexassets.com/arquivos/ids/198091/3-piano-digital-roland-rd-88ex-214109.jpg?v=638751626303130000" class="card-img-top rounded-top-4" alt="Piano Digital">
+                        <div class="card-body">
+                            <h5 class="card-title text-info">Piano Digital de 88 Teclas</h5>
+                            <p class="card-text text-muted">Teclado de acción martillo con 10 voces de alta fidelidad.</p>
+                            <a href="#" class="btn btn-primary w-100 mt-2"><i class="fas fa-shopping-cart me-2"></i>Comprar</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card h-100 bg-dark text-white border-secondary rounded-4">
+                        <img src="https://m.media-amazon.com/images/I/61ms7tcyIlL._AC_SL1500_.jpg" class="card-img-top rounded-top-4" alt="Micrófono de Condensador">
+                        <div class="card-body">
+                            <h5 class="card-title text-info">Micrófono de Condensador USB</h5>
+                            <p class="card-text text-muted">Ideal para home studio, podcasts y grabación de voz e instrumentos.</p>
+                            <a href="#" class="btn btn-primary w-100 mt-2"><i class="fas fa-shopping-cart me-2"></i>Comprar</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICIOS: video, acordeón y pestañas -->
+    <section class="section-padding bg-secondary bg-opacity-10" id="servicios">
+        <div class="container">
+            <h2 class="display-4 mb-5 text-center text-black">Nuestros Servicios y Guía Musical</h2>
+
+            <div class="row g-5">
+                <!-- Columna de video -->
+                <div class="col-lg-6">
+                    <h3 class="mb-4 text-info">Sesión Musical Destacada</h3>
+
+                    <!--
+                      .video-responsive: clase personalizada que mantiene la proporción del iframe
+                      (definida en styles.css)
+                    -->
+                    <div class="video-responsive shadow-lg">
+                        <iframe width="560" height="315" src="https://www.youtube.com/embed/cOc9Djr73H0?si=r1G9xrvM8wvVZpwj" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                              
+                    </div>
+
+                    <p class="mt-3 text-muted">Un vistazo a lo que puedes lograr en nuestro estudio de grabación.</p>
+                </div>
+
+                <!-- Columna de acordeón -->
+                <div class="col-lg-6">
+                    <h3 class="mb-4 text-info">Tipos de Instrumentos (Acordeón)</h3>
+
+                    <div class="accordion" id="instrumentAccordion">
+                        <div class="accordion-item rounded-3">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
+                                    <i class="fas fa-guitar me-3 text-warning" aria-hidden="true"></i>Instrumentos de Cuerda
+                                </button>
+                            </h2>
+                            <div id="collapseOne" class="accordion-collapse collapse" data-bs-parent="#instrumentAccordion">
+                                <div class="accordion-body text-muted">
+                                    Incluyen guitarras acústicas y eléctricas, bajos, violines, chelos y ukeleles. Ideales para melodía y armonía.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item rounded-3">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                    <i class="fas fa-wind me-3 text-success" aria-hidden="true"></i>Instrumentos de Viento
+                                </button>
+                            </h2>
+                            <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#instrumentAccordion">
+                                <div class="accordion-body text-muted">
+                                    Saxofones, flautas, clarinetes y trompetas. Ofrecen una gran variedad de tonos y texturas musicales.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item rounded-3">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                    <i class="fas fa-drum me-3 text-danger" aria-hidden="true"></i>Instrumentos de Percusión
+                                </button>
+                            </h2>
+                            <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#instrumentAccordion">
+                                <div class="accordion-body text-muted">
+                                    Baterías, congas, cajones y maracas. El corazón rítmico de cualquier banda o producción.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item rounded-3">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                                    <i class="fas fa-compact-disc me-3 text-info" aria-hidden="true"></i>Instrumentos Electrónicos
+                                </button>
+                            </h2>
+                            <div id="collapseFour" class="accordion-collapse collapse" data-bs-parent="#instrumentAccordion">
+                                <div class="accordion-body text-muted">
+                                    Sintetizadores, pianos digitales, controladores MIDI y cajas de ritmos.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pestañas (Tabs) de detalles de servicios -->
+                <div class="col-12 mt-5">
+                    <h3 class="mb-4 text-info text-center">Detalle de Nuestros Servicios</h3>
+
+                    <ul class="nav nav-tabs justify-content-center border-0 mb-4" id="serviceTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="clases-tab" data-bs-toggle="tab" data-bs-target="#clases-tab-pane" type="button" role="tab" aria-controls="clases-tab-pane" aria-selected="true">Clases de Música</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="mantenimiento-tab" data-bs-toggle="tab" data-bs-target="#mantenimiento-tab-pane" type="button" role="tab" aria-controls="mantenimiento-tab-pane" aria-selected="false">Mantenimiento y Reparación</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="estudio-tab" data-bs-toggle="tab" data-bs-target="#estudio-tab-pane" type="button" role="tab" aria-controls="estudio-tab-pane" aria-selected="false">Estudio y Producción</button>
+                        </li>
+                    </ul>
+
+                    <div class="tab-content rounded-3 p-4 bg-dark shadow-lg" id="serviceTabsContent">
+                        <div class="tab-pane fade show active" id="clases-tab-pane" role="tabpanel" aria-labelledby="clases-tab" tabindex="0">
+                            <h4 class="text-warning">Aprende a Tocar con Maestros de Nivel</h4>
+                            <p class="text-muted">Ofrecemos clases personalizadas para todos los instrumentos y niveles...</p>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check-circle text-info me-2" aria-hidden="true"></i> Piano, Guitarra, Batería, Canto</li>
+                                <li><i class="fas fa-check-circle text-info me-2" aria-hidden="true"></i> Horarios flexibles</li>
+                            </ul>
+                        </div>
+
+                        <div class="tab-pane fade" id="mantenimiento-tab-pane" role="tabpanel" aria-labelledby="mantenimiento-tab" tabindex="0">
+                            <h4 class="text-warning">Tu Instrumento Siempre a Punto</h4>
+                            <p class="text-muted">Servicio profesional de reparación, calibración y limpieza...</p>
+                            <p class="text-muted fst-italic">¡Recuerda nuestro 15% de descuento los jueves!</p>
+                        </div>
+
+                        <div class="tab-pane fade" id="estudio-tab-pane" role="tabpanel" aria-labelledby="estudio-tab" tabindex="0">
+                            <h4 class="text-warning">Producción de Audio de Alta Calidad</h4>
+                            <p class="text-muted">Estudio de grabación con aislamiento acústico, equipo de vanguardia...</p>
+                            <p class="text-muted fst-italic">También realizamos shows en vivo para eventos privados y corporativos.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERÍA: grid de imágenes -->
+    <section class="section-padding" id="galeria">
+        <div class="container">
+            <h2 class="display-4 mb-5 text-center text-black">Momentos Amplificados (Galería)</h2>
+            <div class="row g-2">
+                <!-- Cada imagen usa clases responsivas de Bootstrap -->
+                <div class="col-6 col-md-3"><img src="https://tse3.mm.bing.net/th/id/OIP.HjFlj57Z8KbAFwG6VsAzAQHaE8?rs=1&pid=ImgDetMain&o=7&rm=3" class="img-fluid rounded-1 shadow" alt="Clases de música"></div>
+                <div class="col-6 col-md-3"><img src="https://th.bing.com/th/id/R.f69c2a70c578202fdb9296a105473fc1?rik=nVw5Kn5FTtF39w&riu=http%3a%2f%2fs3-eu-west-1.amazonaws.com%2fgitpics%2fwp-content%2fuploads%2f2018%2f03%2f11110803%2fStealing_Sheep_EHU_Brian_Sayle_02.jpg&ehk=rpumupwckCmOSEz4SCxw2Ac%2bUfJ%2fdFu0hrS%2fHuE7%2bQc%3d&risl=&pid=ImgRaw&r=0" class="img-fluid rounded-1 shadow" alt="Show en vivo"></div>
+                <div class="col-6 col-md-3"><img src="https://tse3.mm.bing.net/th/id/OIP.E19ZwRgAm2_hLelDO3wwEQHaFj?rs=1&pid=ImgDetMain&o=7&rm=3" class="img-fluid rounded-1 shadow" alt="Taller de instrumentos"></div>
+                <div class="col-6 col-md-3"><img src="https://tse1.mm.bing.net/th/id/OIP.DluGyx_V8fWVcyiyleuh1AHaE9?rs=1&pid=ImgDetMain&o=7&rm=3" class="img-fluid rounded-1 shadow" alt="Grabación de voz"></div>
+
+                <div class="col-6 col-md-3"><img src="https://www.escueladesarts.com/wp-content/uploads/fases-produccion-musical.jpg" class="img-fluid rounded-1 shadow" alt="Producción musical"></div>
+                <div class="col-6 col-md-3"><img src="https://tutempo.com.co/wp-content/uploads/2018/10/clase-bateria-lateral_Fotor.jpg" class="img-fluid rounded-1 shadow" alt="Clases de batería"></div>
+                <div class="col-6 col-md-3"><img src="https://tse4.mm.bing.net/th/id/OIP.DXkKNT0PNMe8BsSQs14xRwHaE7?rs=1&pid=ImgDetMain&o=7&rm=3" class="img-fluid rounded-1 shadow" alt="Show en vivo"></div>
+                <div class="col-6 col-md-3"><img src="https://image.freepik.com/foto-gratis/vista-cercana-reparacion-cuerdas-rotas-guitarra-acustica_260418-959.jpg" class="img-fluid rounded-1 shadow" alt="Reparación de instrumentos"></div>
+
+                <div class="col-6 col-md-3"><img src="https://th.bing.com/th/id/R.b4d923bf3e5cde835afb5921e34a4357?rik=%2fSrQ%2fa0dad3o7g&pid=ImgRaw&r=0" class="img-fluid rounded-1 shadow" alt="Mezcla en estudio"></div>
+                <div class="col-6 col-md-3"><img src="https://tutempo.com.co/wp-content/uploads/2018/10/FullSizeRender-28-768x784.jpg" class="img-fluid rounded-1 shadow" alt="Clases de piano"></div>
+                <div class="col-6 col-md-3"><img src="https://tse2.mm.bing.net/th/id/OIP.3_gi14xI38lyjawR2PtGNQHaE7?rs=1&pid=ImgDetMain&o=7&rm=3" class="img-fluid rounded-1 shadow" alt="Concierto acústico"></div>
+                <div class="col-6 col-md-3"><img src="https://th.bing.com/th/id/R.f83c9a77bc3e02ba661baea9f8a6ac59?rik=W3sH2L0s2CjQGA&riu=http%3a%2f%2f4.bp.blogspot.com%2f_qrLjJ_wF9d0%2fSY2SlNpswbI%2fAAAAAAAAADY%2fHWN0bYGZQPY%2fs640%2fWorkshop_luthier.jpg&ehk=5g9CrbRHiwxPl%2fBMN3G%2fat9Nwd5HTt3nVAWMRdl8rRc%3d&risl=&pid=ImgRaw&r=0" class="img-fluid rounded-1 shadow" alt="Taller de luthieres"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER: contacto, redes y mapa -->
+    <footer class="text-center text-lg-start pt-5" id="contacto">
+        <div class="container pb-3">
+            <div class="row">
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h5 class="text-uppercase text-info mb-3">Contacto</h5>
+                    <ul class="list-unstyled mb-0 text-muted">
+                        <li><i class="fas fa-map-marker-alt me-2" aria-hidden="true"></i> Calle Juarez, Ciudad Musical</li>
+                        <li><i class="fas fa-phone me-2" aria-hidden="true"></i> +52 55 1234 5678</li>
+                        <li><i class="fas fa-envelope me-2" aria-hidden="true"></i> contacto@amplificado.com</li>
+                    </ul>
+                </div>
+
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h5 class="text-uppercase text-info mb-3">Síguenos</h5>
+                    <a href="#" class="btn btn-outline-info btn-social mx-1" aria-label="Facebook"><i class="fab fa-facebook-f fa-2x" aria-hidden="true"></i></a>
+                    <a href="#" class="btn btn-outline-info btn-social mx-1" aria-label="Twitter"><i class="fab fa-twitter fa-2x" aria-hidden="true"></i></a>
+                    <a href="#" class="btn btn-outline-info btn-social mx-1" aria-label="Instagram"><i class="fab fa-instagram fa-2x" aria-hidden="true"></i></a>
+                    <a href="#" class="btn btn-outline-info btn-social mx-1" aria-label="YouTube"><i class="fab fa-youtube fa-2x" aria-hidden="true"></i></a>
+                </div>
+
+                <div class="col-md-4">
+                    <h5 class="text-uppercase text-info mb-3">Mapa de Ubicación</h5>
+                    <!-- ratio de Bootstrap hace el iframe responsivo -->
+                    <div class="ratio ratio-4x3 rounded-3 shadow-lg">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.250550506509!2d-122.4194155!3d37.7749295!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80858064bd7b91d9%3A0x6334188c037f374e!2sGolden%20Gate%20Bridge!5e0!3m2!1sen!2sus!4v1625078400000"
+                            allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                            title="Mapa de Ubicación de Amplificado"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Derechos de autor: fondo semitransparente -->
+        <div class="text-center p-3 text-muted footer-bottom">
+            © 2024 Amplificado. Todos los derechos reservados.
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS (bundle incluye Popper): necesario para modal, carousel, collapse, tabs, scrollspy -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- JavaScript personalizado: inicializa Modal, Carrusel y ScrollSpy -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Inicializa el modal promocional y lo muestra tras 1s
+            const promoModalEl = document.getElementById('promoModal');
+            if (promoModalEl) {
+                const promoModal = new bootstrap.Modal(promoModalEl);
+                setTimeout(() => promoModal.show(), 1000);
+            }
+
+            // Inicializa el carrusel con intervalo de 5s
+            const carouselEl = document.getElementById('promoCarousel');
+            if (carouselEl) {
+                new bootstrap.Carousel(carouselEl, {
+                    interval: 5000,
+                    ride: 'carousel'
+                });
+            }
+
+            // Inicializa ScrollSpy (actualiza enlaces del navbar al hacer scroll)
+            new bootstrap.ScrollSpy(document.body, {
+                target: '#mainNav',
+                offset: 56
+            });
+        });
+    </script>
+</body>
+</html>
